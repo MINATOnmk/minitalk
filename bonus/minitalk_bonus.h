@@ -1,30 +1,32 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   hex_addr.c                                         :+:      :+:    :+:   */
+/*   minitalk_bonus.h                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/20 16:00:45 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/11/23 08:07:37 by mboulagh         ###   ########.fr       */
+/*   Created: 2025/02/23 12:47:30 by mboulagh          #+#    #+#             */
+/*   Updated: 2025/03/12 00:54:33 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#ifndef MINITALK_BONUS_H
 
-int	ft_put_hex(unsigned long n, char *base)
+# define MINITALK_BONUS_H
+
+# include <signal.h>
+# include <stdlib.h>
+# include <unistd.h>
+
+typedef struct s_norm
 {
-	int	cont;
+	unsigned int	str;
+	unsigned char	*ptr;
+	int				i;
+	int				flag;
+	unsigned char	c;
+	int				pid;
+	int				count;
+}	t_norm;
 
-	cont = 0;
-	if (n > 15)
-	{
-		cont = cont + ft_put_hex(n / 16, base);
-		cont = cont + ft_putchar(base[n % 16]);
-	}
-	else
-	{
-		cont = cont + ft_putchar(base[n % 16]);
-	}
-	return (cont);
-}
+#endif

@@ -1,30 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   char.c                                             :+:      :+:    :+:   */
+/*   minitalk.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/20 14:59:10 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/11/23 16:02:09 by mboulagh         ###   ########.fr       */
+/*   Created: 2025/02/23 12:47:30 by mboulagh          #+#    #+#             */
+/*   Updated: 2025/03/12 00:58:52 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#ifndef MINITALK_H
 
-int	ft_putchar(int c)
-{
-	return (write(1, &c, 1));
-}
+# define MINITALK_H
 
-int	ft_putstr(char *str)
-{
-	int	i;
+# include <signal.h>
+# include <stdlib.h>
+# include <unistd.h>
 
-	i = 0;
-	if (str == NULL)
-		return (write(1, "(null)", 6));
-	while (str[i])
-		i++;
-	return (write(1, str, i));
-}
+#endif
